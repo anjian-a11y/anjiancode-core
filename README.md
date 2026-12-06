@@ -4,6 +4,19 @@
 
 本仓是 `~/lrn/ai/` 目录中**自研代码**的快照，不含第三方克隆仓、模型权重、索引数据和运行产物。
 
+## 从哪开始
+
+| 想做的事 | 入口 |
+|---|---|
+| 跑一次 agent 任务 | `python3 bonsai_agent.py` → TTY 里直接输入任务句（Ctrl+C 打断可续想） |
+| 图形界面 | `python3 agent_gui.py` |
+| 打靶一轮 | `./run.sh <目标URL>`（`ENGINE=api` 走中转站，见下方 `api.env`） |
+| 本地检索 | `python3 ask_md.py "中文问题"` |
+| 技能 / 记忆沉淀 | `harvest_skill.py`（写 `agent_skills/`）、`harvest_blackboard.py`（写 `agent_mem/`） |
+| 评测 | `bench.py` / `agent_eval.py` / `swe_bonsai.py` |
+| 看板 / 值守 | `dashboard.py` / `llm_watch.py` / `ecosystem_health.py` |
+| 反向入口（按功能找文件） | `rev_tool.py`（逆向）、`rag_push.py`（入库）、`swarm_master.py`（多进程扫描） |
+
 ## 目录
 
 | 路径 | 内容 |
