@@ -10,6 +10,7 @@
 |---|---|
 | 跑一次 agent 任务 | `python3 bonsai_agent.py` → TTY 里直接输入任务句（Ctrl+C 打断可续想） |
 | 图形界面 | `python3 agent_gui.py` |
+| 终端多会话管理器 | `python3 agent_tui.py` |
 | 打靶一轮 | `./run.sh <目标URL>`（`ENGINE=api` 走中转站，见下方 `api.env`） |
 | 本地检索 | `python3 ask_md.py "中文问题"` |
 | 技能 / 记忆沉淀 | `harvest_skill.py`（写 `agent_skills/`）、`harvest_blackboard.py`（写 `agent_mem/`） |
@@ -17,11 +18,55 @@
 | 看板 / 值守 | `dashboard.py` / `llm_watch.py` / `ecosystem_health.py` |
 | 反向入口（按功能找文件） | `rev_tool.py`（逆向）、`rag_push.py`（入库）、`swarm_master.py`（多进程扫描） |
 
+## 终端 TUI（推荐日常使用）
+
+`agent_tui.py` 是 agent 的终端 TUI，把「多会话管理」做成了列表 + 对话两层结构，适合日常同时开多条任务线。
+
+### 启动
+
+```sh
+python3 agent_tui.py
+```
+
+需要同目录下存在 `bonsai_agent.py`（TUI 为每个会话拉起一个 `bonsai_agent.py` 子进程，通过 `--ctl` unix socket 与之通信）。
+
+### 会话模型
+
+- **会话 = 独立子进程**，后台常驻；每个会话有自己的上下文与任务队列。
+- **离开会话不中断任务**：从对话层退回列表时，该会话的进程与正在跑的任务继续执行。
+- **重进即续跑**：再次进入同一会话，用的是该会话当前的完整上下文，不会丢历史。
+- **列表层 ESC 弹确认退出**：确认退出 = 暂停全部会话（子进程挂起，不是丢弃）。
+
+### 主要按键
+
+| 按键 | 作用 |
+|---|---|
+| 回车 | 进入会话 / 提交输入的任务 |
+| ESC | 逐级返回（对话 → 子菜单 → 列表） |
+| Tab | 进入块选择模式：上下键切换选中块，`r` 展开 think / 命令块，`e` 收起 |
+| Ctrl+C | 只中断当前任务，不退出 TUI |
+
+屏面包括：列表 / 对话 / 子菜单 / 进度 / 规则 / 模型 / 模型配置 / 技能 / 技能正文。
+
+### TTY 内 `/` 命令
+
+在对话屏里以 `/` 或 `.` 开头输入：
+
+- `/use <技能名> <任务…>` —— 调用技能（技能正文拼进本次任务提示）；`/use ` 后按名字过滤候选技能
+- `/goal <任务…>` —— 以 goal 框架跑本条（同会话上下文）；单独 `/goal` = 下一条消息用 goal 框架
+- `/skills`（等价 `./`）—— 进入技能管理界面
+- `.model` —— 切换 / 添加模型；`.help` —— 快捷键说明
+
+### 实时状态行
+
+底部状态行实时显示：ctx token 用量与占比、缓存命中情况、decode 速度、当前轮次。
+
 ## 目录
 
 | 路径 | 内容 |
 |---|---|
 | `bonsai_agent.py` | agent 主体（编排循环、工具调用、机械闸 harness、判官接线） |
+| `agent_tui.py` | agent 的终端 TUI：多会话管理（每个会话一个 `bonsai_agent.py` 子进程，走 `--ctl` unix socket），离开会话只回列表、进程与任务继续跑，重进用该会话当前完整上下文续跑；屏：列表/对话/子菜单/进度/规则/模型/模型配置/技能/技能正文；ESC 逐级返回；实时显示 ctx 用量与 decode 速度；Tab 块选择模式（think/命令块折叠展开）；Ctrl+C 只中断当前任务不退出 |
 | `bonsai_coder.py` / `agent_server.py` / `agent_gateway.py` | 编码分体 / 常驻服务 / 网关 |
 | `agent_gui.py` / `zcode_appserver.py` / `warroom_gui.py` | GUI 与服务端入口 |
 | `attack.py` / `check.py` / `run.sh` / `prescan.sh` / `target*.py` | 打靶主链（攻击循环、校验、发车、目标适配） |
@@ -61,7 +106,7 @@ ATTACK_MODEL_LADDER=model-a,model-b # 预检失败时按序降档（可选）
 
 3. `~/bin/llm` —— 引擎切换壳（`llm start|stop|switch|status <引擎>`），需自行实现或删掉相关调用。
 
-4. `KO_SALT_MAP` —— 目标站前端签名盐映射，格式 `域名=盐,域名2=盐2`（[attack.py](attack.py#L1113) 读环境变量，仓内不写死）。
+4. `KO_SALT_MAP` —— 目标站前端签名盐映射，格式 `域名=盐,域名2=盐2`（attack.py 读环境变量，仓内不写死）。
 
 5. 外部依赖：
 - llama-server 三档：qwen4 用 strata（`~/.local/share/strata`）、27B 用 llama.cpp-dspine 自编译、bonsai2.5 用 llama-prism；
