@@ -1,0 +1,52 @@
+"""中→英攻击术语单一表（2026-09-26 收口）。
+原两份同职责表已并入本表：ask_md.py 内置 ZH_EN（BM25 token 桥接）+
+rag_query_expand.py ZH2EN（查询扩写）。键=正则模式（alternation），
+值=英文检索锚点词列表。消费方：ask_md.py / rag_query_expand.py。
+（attack.py 的 _ZH2EN 是冻结内联副本，不 import 本文件。）"""
+ZH_EN = {
+    # ---- 攻击场景组（原 rag_query_expand.py ZH2EN，同概念词条已并入 ask_md 旧表） ----
+    "计费绕过|扣费绕过|不花金币|免费额度|白嫖": ["payment", "bypass", "negative", "amount", "price", "manipulation", "free", "quota", "billing", "logic", "flaw"],
+    "越权|横向|换用户|别人的": ["idor", "broken", "access", "control", "insecure", "direct", "object", "reference", "horizontal", "privilege", "lateral", "pivot"],
+    "提权|root权限|管理员权限": ["privilege", "escalation", "privesc", "sudo", "suid", "kernel", "exploit", "root"],
+    "未授权|无需登录|跳过登录": ["unauthenticated", "access", "bypass", "auth", "missing", "authorization"],
+    "注入|sql注入": ["sql", "injection", "inject", "union", "select", "error", "based", "boolean", "blind"],
+    "支付回调|伪造支付|订单金额": ["payment", "callback", "forgery", "order", "amount", "tamper", "signature", "bypass", "notify"],
+    "登录绕过|万能密码|爆破": ["authentication", "bypass", "default", "credential", "brute", "force", "crack", "password", "spray"],
+    "文件上传|上传漏洞|webshell": ["file", "upload", "webshell", "unrestricted", "extension", "bypass", "content", "type"],
+    "遍历|任意文件读取": ["path", "traversal", "directory", "lfi", "file", "read", "../../etc/passwd"],
+    "接口|api": ["rest", "api", "endpoint", "parameter", "fuzz"],
+    "回调|callback": ["callback", "url", "ssrf", "request", "forgery"],
+    "签名|sign|加密参数": ["signature", "algorithm", "hmac", "secret", "key", "weak", "crypto"],
+    "后台|管理端": ["admin", "panel", "dashboard", "management", "console"],
+    "抓包|请求|响应": ["request", "response", "http", "traffic"],
+    # ---- 术语词组（原 ask_md.py 内置 ZH_EN 搬入） ----
+    "凭据": ["credential", "password", "passwd"],
+    "密码": ["password", "passwd", "hash"],
+    "哈希": ["hash", "ntlm"],
+    "执行": ["execute", "rce"],
+    "反弹": ["reverse", "shell"],
+    "内网": ["internal", "pivot"],
+    "持久": ["persistence", "backdoor"],
+    "后门": ["backdoor", "persistence"],
+    "免杀": ["evasion", "amsi", "bypass"],
+    "绕过": ["bypass", "amsi"],
+    "漏洞": ["vulnerability", "cve"],
+    "利用": ["exploit", "payload"],
+    "隧道": ["tunnel", "proxy"],
+    "代理": ["proxy", "tunnel"],
+    "域控": ["domain", "controller", "dcsync"],
+    "票据": ["ticket", "kerberos"],
+    "登录": ["login", "logon", "credentials"],
+    "抓取": ["dump", "capture"],
+    "枚举": ["enumerate", "enumeration"],
+    "扫描": ["scan", "nmap"],
+    "渗透": ["pentest", "exploit"],
+    "攻击": ["attack", "exploit"],
+    "防火墙": ["firewall"],
+    "容器": ["docker", "container", "kubernetes"],
+    "溢出": ["overflow", "bof"],
+    "逆向": ["reverse", "disasm"],
+    "勒索": ["ransomware"],
+    "钓鱼": ["phishing"],
+    "隐藏": ["hide", "stealth"],
+}

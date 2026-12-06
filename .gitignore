@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+api.env
+.gateway_token
+*.npz
+*.gguf
+run/
+exploits/
+skillbase/
+*_last.json
+agent_skills/skill_vec.npy

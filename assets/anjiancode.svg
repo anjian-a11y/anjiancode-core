@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <!-- anjiancode logo：像素盆栽（bonsai 引擎）× slate 底座（机械闸工程）
+       主题色：bonsai 绿 #4ade80→#15803d / slate #475569→#1e293b / 深底 #0d1526 -->
+  <defs>
+    <linearGradient id="leaf" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4ade80"/>
+      <stop offset="1" stop-color="#15803d"/>
+    </linearGradient>
+    <linearGradient id="slate" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#475569"/>
+      <stop offset="1" stop-color="#1e293b"/>
+    </linearGradient>
+  </defs>
+  <rect width="1024" height="1024" rx="228" fill="#0d1526"/>
+  <rect x="392" y="168" width="240" height="148" rx="42" fill="url(#leaf)"/>
+  <rect x="192" y="360" width="640" height="148" rx="42" fill="url(#leaf)"/>
+  <rect x="292" y="552" width="440" height="148" rx="42" fill="url(#leaf)"/>
+  <rect x="462" y="700" width="100" height="120" fill="url(#slate)"/>
+  <rect x="272" y="820" width="480" height="112" rx="36" fill="url(#slate)"/>
+</svg>
