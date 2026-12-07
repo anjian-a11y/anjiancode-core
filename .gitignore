@@ -9,3 +9,5 @@ exploits/
 skillbase/
 *_last.json
 agent_skills/skill_vec.npy
+agent_skills/skill_vec_meta.json
+agent_mem/*.md
